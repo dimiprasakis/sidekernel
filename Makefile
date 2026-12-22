@@ -13,6 +13,7 @@ GUEST_SCRIPTS := save sk-drop sk-net ramblinwreck codex internal/seed internal/b
 
 install: build
 	@"$(CURDIR)/$(BIN)" install
+	@echo "WARNING: SideKernel is archived and no longer maintained. It receives no security updates." >&2
 
 stage:
 	@cd agent && cargo build --release --target aarch64-unknown-linux-musl >/dev/null
