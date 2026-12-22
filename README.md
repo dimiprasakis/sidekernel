@@ -1,3 +1,10 @@
+> [!CAUTION]
+> **SideKernel is archived and no longer maintained.**
+>
+> It receives **no security updates**, bug fixes or support. SideKernel was a research project that has reached its end of life. Please use an actively maintained sandbox instead.
+>
+> The documentation below is kept for archival purposes only and may be out of date.
+
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
   <img src="assets/banner-light.svg" alt="SideKernel: an easy-to-use microVM sandbox for AI coding agents on macOS" width="100%">
@@ -21,16 +28,16 @@ SideKernel is a usable sandbox for AI coding agents (e.g. Claude Code). "Usable"
 Beyond AI agents, SideKernel is useful for trying out software without installing it on your host (e.g. untrusted npm packages).
 
 > [!NOTE]
-> SideKernel is a research prototype until the stable release v1.0.0, not yet ready for production use. That said, it's already usable for running coding agents day to day, but use it responsibly and with the risks in mind. See the <a href="https://sidekernel.com/sidekernel.pdf"><b>Report</b></a> or <a href="https://sidekernel.com"><b>sidekernel.com</b></a>.
+> SideKernel was built as a research prototype and isn't intended for production use. To learn more, see the <a href="https://sidekernel.com/sidekernel.pdf"><b>Report</b></a> or <a href="https://sidekernel.com"><b>sidekernel.com</b></a>.
 
 ## Install
 
-Tested on M1 and M4 (macOS 26.2); other Apple silicon chips should work. If you tested it and ran into any issues, please [open an issue](https://github.com/minoansecurity/sidekernel/issues).
+Tested on M1 and M4 (macOS 26.2); other Apple silicon chips may work.
 
 Install with `brew` (recommended)
 
 ```sh
-brew tap minoansecurity/sidekernel https://github.com/minoansecurity/sidekernel && brew trust --formula minoansecurity/sidekernel/sidekernel
+brew tap dimiprasakis/sidekernel https://github.com/dimiprasakis/sidekernel && brew trust --formula dimiprasakis/sidekernel/sidekernel
 brew install sidekernel
 ```
 
@@ -38,7 +45,7 @@ Install directly from source:
 
 ```sh
 rustup target add aarch64-unknown-linux-musl
-git clone https://github.com/minoansecurity/sidekernel
+git clone https://github.com/dimiprasakis/sidekernel
 cd sidekernel
 make install
 ```
@@ -60,8 +67,6 @@ Log in on the host first (`claude` / `codex login`), or set `ANTHROPIC_API_KEY` 
 `OPENAI_API_KEY` on the host. The sandbox uses that login through a host proxy;
 your login files, API keys, and OAuth tokens stay outside the microVM.
 
-Coming soon: `sgemini`, `sgrok`, and more.
-
 **Inside the sandbox:**
 
 ```bash
@@ -77,7 +82,7 @@ You can also **drag and drop** files directly into Claude Code.
 
 SideKernel is a research prototype and has limitations. The code has not had a formal security review or external audit. See [threat model](https://sidekernel.com/#threat-model) and [limitations](https://sidekernel.com/#limitations) on sidekernel.com for the details, including the risks that are accepted by design. Implementation bugs are possible and sandbox escapes cannot be ruled out. Use responsibly.
 
-Found a vulnerability? Please [report it privately on GitHub](https://github.com/minoansecurity/sidekernel/security/advisories/new). Reports are welcome and taken seriously, but fixes may take a little while. The project is still small and it's just me at the moment. Contributions are welcome.
+SideKernel is archived. Vulnerability reports are no longer monitored; see [SECURITY.md](SECURITY.md).
 
 ## Learn more
 
