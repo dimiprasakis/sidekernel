@@ -2,10 +2,12 @@
 class Sidekernel < Formula
   desc "Easy-to-use microVM sandbox for AI coding agents"
   homepage "https://sidekernel.com"
-  url "https://github.com/minoansecurity/sidekernel/archive/refs/tags/v0.1.5.tar.gz"
+  url "https://github.com/dimiprasakis/sidekernel/archive/refs/tags/v0.1.5.tar.gz"
   sha256 "827a92ffc8b708f88d1aaf28cdce90cd073963004a75b169b39f847f49c886d3"
   license "Apache-2.0"
-  head "https://github.com/minoansecurity/sidekernel.git", branch: "main"
+  head "https://github.com/dimiprasakis/sidekernel.git", branch: "main"
+
+  deprecate! date: "2026-12-22", because: :unmaintained
 
   depends_on "rustup" => :build
   depends_on arch: :arm64
